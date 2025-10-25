@@ -1,0 +1,136 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<!-- saved from url=(0061)https://yaksoy.github.io/introvc/assignment1/hw1template.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>CMPT 361 HW1 - Rodrigo Anasco</title>
+
+</head> <body>
+
+<h2>CMPT 361 - Homework 1</h2>
+
+<p>Name: <b>Rodrigo Anasco</b></p>
+<p>Student No: <b>301573053</b></p>
+<p>Date: 01/02/2025</p>
+
+<h4>Honor statement:</h4>
+<p>I have not cheated in any way when doing this assignment, I did it on my own. I may have asked questions about the assignment on Coursys, I know that’s totally fine and even encouraged. I also already know that this class is graded on a curve. I realize that if I cheat and by some miracle not get caught, any increase in my grade will in turn shift the curve and result in lower grades for my classmates. Any undeserved extra grade would come at the cost of all others. That’s horrible! I would never do it.</p>
+
+<h4>1: Take two photographs</h4>
+<img src="./HP.png" alt="HP" width="300" height="300">
+<img src="./LP.png" alt="LP" width="300" height="300">
+
+
+<h4>2: Compute frequency representations</h4>
+<img src="./HP-freq.png" alt="HP-freq" width="300" height="300">
+<img src="./LP-freq.png" alt="LP-freq" width="300" height="300">
+
+<h4>3: Visualize kernels</h4>
+<img src="./gaus-surf.png" alt="gaus-surf" width="300" height="300">
+<img src="./dog-surf.png" alt="dog-surf" width="300" height="300">
+<br><br>
+<img src="./HP-filt.png" alt="HP-filt" width="300" height="300">
+<img src="./HP-filt-freq.png" alt="HP-filt-freq" width="300" height="300">
+<br><br>
+<img src="./LP-filt.png" alt="LP-filt" width="300" height="300">
+<img src="./LP-filt-freq.png" alt="LP-filt-freq" width="300" height="300">
+<br><br>
+<img src="./HP-dogfilt.png" alt="HP-dogfilt" width="300" height="300">
+<img src="./HP-dogfilt-freq.png" alt="HP-dogfilt-freq" width="300" height="300">
+<br><br>
+<img src="./LP-dogfilt.png" alt="LP-dogfilt" width="300" height="300">
+<img src="./LP-dogfilt-freq.png" alt="LP-dogfilt-freq" width="300" height="300">
+
+<h4>4: Anti-aliasing</h4>
+<img src="./HP-sub2.png" alt="HP-sub2" width="300" height="300">
+<img src="./HP-sub2-freq.png" alt="HP-sub2-freq" width="300" height="300">
+<br><br>
+<img src="./LP-sub2.png" alt="LP-sub2" width="300" height="300">
+<img src="./LP-sub2-freq.png" alt="LP-sub2-freq" width="300" height="300">
+<p>
+Chess board:
+When downsampling the chessboard image by a factor of 2, you can spot a noticeable aliasing. Some fine details like the chessboard small
+squares become jagged or they produce some repeating patterns in the image. In the frequency domain, you can see extra bright sparks
+away from the center, that shows that some high-frequency information is folding back into lower frequencies and appearing in incorrect
+places than where they should be
+
+<br><br>
+
+Dog Plush:
+The dog plush image is relatively smooth, with fewer high-frequency edges. Cutting its size in half doesn't end up producing much aliasing,
+just a normal reduction in the resolution. It's frequency plot remains mostly focused in the center and that shows that there aren't strong
+high-frequency components that cause a noticable aliasing
+</p>
+
+<img src="./HP-sub4.png" alt="HP-sub4" width="300" height="300">
+<img src="./HP-sub4-freq.png" alt="HP-sub4-freq" width="300" height="300">
+<br><br>
+<img src="./LP-sub4.png" alt="LP-sub4" width="300" height="300">
+<img src="./LP-sub4-freq.png" alt="LP-sub4-freq" width="300" height="300">
+<p> 
+Chess board:
+Downsampling by a factor of 4 makes the aliasing much more noticable, Many of the tiny details on the chess pieces and board squares merge
+into weird shapes, in addition, the patterns shown in the background paintings are unrecognizable. In the frequency domain, there are also a
+lot more bright spots that are far away from the center, that indicates that strong aliasing is happening due to under-sampling
+
+<br><br>
+Dog Plush:
+With a quarter-size reduction, the dog image may show just a few weird patterns at the door frame that can be seen in the left and maybe, despite
+this, there are not major artifacts and the image is still recognizable. The smooth surfaces and fewer edges mean that there is less high-frequency content to get aliased. Despite this,
+the image is shown in a much less quality. In the frequency domain, most of the sparks concentrations are still in the middle (unlike the 
+high frequency image) and this means that there is a minimal aliasing
+    
+
+</p>
+
+<img src="./HP-sub2-aa.png" alt="HP-sub2-aa" width="300" height="300">
+<img src="./HP-sub2-aa-freq.png" alt="HP-sub2-aa-freq" width="300" height="300">
+<br><br>
+<img src="./HP-sub4-aa.png" alt="HP-sub4-aa" width="300" height="300">
+<img src="./HP-sub4-aa-freq.png" alt="HP-sub4-aa-freq" width="300" height="300">
+<p>
+In the Anti-aliasing process, I basically used the Gaussian blur first to remove or reduce the high-frequency peaks that are generated
+before resizing (Took out the frequencies that can't be represented at the lower resolution). Hence, after filtering, the downsampled chessboard image looks much cleaner, in the downsampled image by 4, the image may
+look with much less resolution but there are no more sharp edges that produce the weird patterns that made the image almost unrecognizable. 
+Regarding the gaussian filtering parameters, after downsampling by a factor of 2, it is not really necessary a big blur, that is why I only used
+a 15x15 kernel with a sigma value of 1.0. It will smooth enough the high frequencies but the image won't becomme more blurred than necessary.
+On the contrary, when downsampling by a factor of 4, there is a bigger jump, I made the picture a quarter of its size, for this reason,
+I used a 25x25 kernel with a sigma value deviation of 2, which will blur out the indistiguishable patterns of the paintings and the chessboard, but still
+trying to keep the image not completely blurred. Giving a bigger dimension to the filter means that a bigger area will be covered in the image
+and this will allow it to smooth more pixels, additionally, a bigger sigma value will blur the image more strong.
+</p>
+
+<h4>5: Canny edge detection thresholding</h4>
+
+<img src="./HP-canny-optimal.png" alt="HP-canny-optimal" width="500" height="500">
+<br><br>
+<img src="./HP-canny-lowlow.png" alt="HP-canny-lowlow" width="300" height="300">
+<img src="./HP-canny-highlow.png" alt="HP-canny-highlow" width="300" height="300">
+<br><br>
+<img src="./HP-canny-lowhigh.png" alt="HP-canny-lowhigh" width="300" height="300">
+<img src="./HP-canny-highhigh.png" alt="HP-canny-highhigh" width="300" height="300">
+<p>In these 5 edge maps, I tested different Canny threshold pairs on the Chess Board image (which is the high frequency image)
+    My optimal threshold are [0.03, 0.10] this one picks the important board lines without adding too much noise that is unecessary.
+    If I lower the low threshold to [0.01, 0.10], it becomes much more sensitive and marks random unnecessary edges, in that image you can see
+    how it marks reflected light near the table (next to the left pieces, looks like a stick). When I raised the low threshold to [0.06, 0.10], it
+    does the opposite, some finer lines vanish completely (look at the base of the board, some part is not captured). When I lower
+    the high threshold to [0.04, 0.08], more moderate edges qualify as "strong", so I see some extra contours in the image (it looks more charged) and
+    when I put the high threshold higher, to [0.04, 0.16] it retains only very bold edges and it loses mid-details.
+</p>
+
+<img src="./LP-canny-optimal.png" alt="LP-canny-optimal" width="500" height="500">
+<br><br>
+<img src="./LP-canny-lowlow.png" alt="LP-canny-lowlow" width="300" height="300">
+<img src="./LP-canny-highlow.png" alt="LP-canny-highlow" width="300" height="300">
+<br><br>
+<img src="./LP-canny-lowhigh.png" alt="LP-canny-lowhigh" width="300" height="300">
+<img src="./LP-canny-highhigh.png" alt="LP-canny-highhigh" width="300" height="300">
+<p>In these 5 edge maps, now I tested the different Canny threshold pairs on the Dog Plushee image (which is now a low frequency image). My optimal
+    thresholds are [0.025, 0.06], as you can see, it properly marks some datails of the plushee fur and properly contours the door frame and the arm holding the plushee.
+    Dropping the low threshold to [0.01, 0.06], again introduces small unnecessary edges, these are denoted for example
+    in the extra fur in the plushee belly or "hair" lines in the arm which are not actually presented in the original image. A higher low-threshold [0.08, 0.1], will
+    make disappear some contours, as it can be seen, the fur is not completely noticable. Meanwhile, lowering the high threshold to [0.025, 0.045] brings in more weak lines in the plush
+    but it is even more noticable in the arms where there is more noise that don't even appear in the original image. Finally, by bumping up the threshold to [0.025, 0.10], some edges will be lost, such as
+    the details in the plushees hands or feet, even the door loses some detail (since middle part of the door frame is not detected)
+</p>
+
+ </body></html>
